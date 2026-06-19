@@ -1,0 +1,4 @@
+# This skill is an addon that references solana-dev-skill (core) and sendai (DeFi
+# protocol calls) rather than vendoring them. When installed inside solana-ai-kit
+# those skills are already present as ext/ submodules; standalone installs fetch
+# them via install-custom.sh on request.

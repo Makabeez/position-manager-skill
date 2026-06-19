@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="CLMM Position Manager">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#121a2e"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14e0c4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="price" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14e0c4"/>
+      <stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+
+  <!-- liquidity band -->
+  <rect x="0" y="120" width="1200" height="90" fill="url(#band)"/>
+  <line x1="0" y1="120" x2="1200" y2="120" stroke="#14e0c4" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+  <line x1="0" y1="210" x2="1200" y2="210" stroke="#7c5cff" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+
+  <!-- price path: drifts within band, grazes out, returns -->
+  <path fill="none" stroke="url(#price)" stroke-width="3.5" stroke-linecap="round"
+        d="M0,170 C150,140 250,200 360,165 C470,130 540,110 640,150 C760,198 840,240 940,200 C1040,160 1120,150 1200,168">
+    <animate attributeName="stroke-dasharray" from="0,2600" to="2600,0" dur="3s" fill="freeze"/>
+  </path>
+
+  <!-- moving price dot -->
+  <circle r="7" fill="#fff">
+    <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"
+      path="M0,170 C150,140 250,200 360,165 C470,130 540,110 640,150 C760,198 840,240 940,200 C1040,160 1120,150 1200,168"/>
+    <animate attributeName="fill" values="#14e0c4;#fff;#7c5cff;#fff;#14e0c4" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="60" y="70" font-family="ui-monospace,Menlo,monospace" font-size="46" font-weight="700" fill="#ffffff">CLMM Position Manager</text>
+  <text x="62" y="104" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" fill="#9fb0c8">IL accounting · range-exit probability · rebalance EV · delta-neutral hedging</text>
+  <text x="1140" y="285" text-anchor="end" font-family="ui-monospace,monospace" font-size="14" fill="#5c6b85">Orca · Raydium · Meteora · Drift</text>
+</svg>
